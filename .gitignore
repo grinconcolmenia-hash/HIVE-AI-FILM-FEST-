@@ -1,0 +1,11 @@
+# Brainstorming session artifacts (generated assets, scratch HTML, AI image responses)
+.superpowers/
+
+# Node / Next.js (cuando se inicialice el proyecto)
+node_modules/
+.next/
+out/
+.env*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts

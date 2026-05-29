@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><style>
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Poppins", sans-serif; background: #f6fef9; padding: 24px; }
+.row { display: flex; gap: 20px; flex-wrap: wrap; }
+.card { background: #fff; border-radius: 10px; padding: 14px 16px; flex: 1; min-width: 100px; }
+.name { font-size: 10px; font-weight: 600; color: #09562c; margin-bottom: 4px; }
+.val { font-size: 9px; font-family: monospace; color: rgba(21,23,22,0.45); }
+.dark-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+.dark-card { background: #1c2120; border-radius: 10px; padding: 14px 16px; flex: 1; min-width: 100px; }
+.dark-card .name { color: #12f280; }
+.dark-card .val { color: rgba(255,255,255,0.35); }
+</style></head>
+<body>
+<div class="row">
+  <div class="card" style="box-shadow:0 2px 8px rgba(0,0,0,0.08)"><div class="name">shadow-sm</div><div class="val">0 2px 8px • 8%</div></div>
+  <div class="card" style="box-shadow:0 4px 16px rgba(0,0,0,0.12)"><div class="name">shadow-md</div><div class="val">0 4px 16px • 12%</div></div>
+  <div class="card" style="box-shadow:0 8px 32px rgba(0,0,0,0.16)"><div class="name">shadow-lg</div><div class="val">0 8px 32px • 16%</div></div>
+</div>
+<div class="dark-row">
+  <div class="dark-card" style="box-shadow:0 4px 24px rgba(18,242,128,0.30)"><div class="name">glow-green</div><div class="val">0 4px 24px • green 30%</div></div>
+  <div class="dark-card" style="box-shadow:0 8px 48px rgba(18,242,128,0.40)"><div class="name">glow-green-lg</div><div class="val">0 8px 48px • green 40%</div></div>
+</div>
+</body></html>

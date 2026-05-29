@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><style>
+@font-face { font-family: "Anta"; src: url("../fonts/Anta-Regular.ttf"); }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Poppins", sans-serif; background: #f6fef9; }
+nav { background: #fff; border-bottom: 1px solid rgba(9,86,44,0.1); padding: 0 32px; display: flex; align-items: center; height: 64px; gap: 32px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { height: 32px; }
+.logo-text { font-family: "Anta"; font-size: 18px; color: #151716; letter-spacing: 0.05em; }
+.logo-text span { color: #12f280; }
+nav ul { display: flex; gap: 24px; list-style: none; flex: 1; }
+nav ul a { font-size: 14px; color: rgba(21,23,22,0.6); text-decoration: none; font-weight: 400; }
+nav ul a.active { color: #09562c; font-weight: 600; }
+.nav-cta { background: #12f280; color: #151716; font-family: "Poppins"; font-weight: 600; font-size: 13px; padding: 8px 20px; border-radius: 9999px; border: none; cursor: pointer; margin-left: auto; }
+
+nav.dark-nav { background: #151716; border-bottom: 1px solid rgba(18,242,128,0.12); }
+nav.dark-nav ul a { color: rgba(255,255,255,0.5); }
+nav.dark-nav ul a.active { color: #12f280; font-weight: 600; }
+nav.dark-nav .logo-text { color: #fff; }
+</style></head>
+<body>
+<nav>
+  <div class="logo">
+    <img src="../assets/logos/logo-horizontal-black-green.png" alt="COLMEN IA" />
+  </div>
+  <ul>
+    <li><a href="#" class="active">Inicio</a></li>
+    <li><a href="#">Soluciones</a></li>
+    <li><a href="#">Nosotros</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <button class="nav-cta">Comenzar</button>
+</nav>
+<nav class="dark-nav" style="margin-top:8px;">
+  <div class="logo">
+    <img src="../assets/logos/logo-white.png" alt="COLMEN IA" style="height:32px;filter:none;" />
+  </div>
+  <ul>
+    <li><a href="#" class="active">Inicio</a></li>
+    <li><a href="#">Soluciones</a></li>
+    <li><a href="#">Nosotros</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <button class="nav-cta">Comenzar</button>
+</nav>
+</body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><style>
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Poppins", sans-serif; background: #fff; padding: 24px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.row:last-child { margin-bottom: 0; background: #151716; padding: 16px; border-radius: 10px; }
+.btn { font-family: "Poppins"; font-weight: 600; border: none; cursor: pointer; letter-spacing: 0.02em; transition: all 0.15s; }
+.btn-primary { background: #12f280; color: #151716; padding: 10px 22px; border-radius: 9999px; font-size: 14px; }
+.btn-dark { background: #151716; color: #12f280; padding: 10px 22px; border-radius: 9999px; font-size: 14px; }
+.btn-outline { background: transparent; color: #09562c; padding: 9px 21px; border-radius: 9999px; font-size: 14px; border: 2px solid #09562c; }
+.btn-ghost { background: transparent; color: #09562c; padding: 10px 22px; border-radius: 9999px; font-size: 14px; }
+.btn-sm { padding: 6px 16px; font-size: 12px; background: #12f280; color: #151716; border-radius: 9999px; }
+.btn-lg { padding: 14px 32px; font-size: 16px; background: #12f280; color: #151716; border-radius: 9999px; }
+.btn-blue { background: #0f3bfe; color: #fff; padding: 10px 22px; border-radius: 9999px; font-size: 14px; }
+.btn-white { background: #fff; color: #151716; padding: 10px 22px; border-radius: 9999px; font-size: 14px; }
+.btn-outline-white { background: transparent; color: #fff; padding: 9px 21px; border-radius: 9999px; font-size: 14px; border: 2px solid rgba(255,255,255,0.5); }
+</style></head>
+<body>
+<div class="row">
+  <button class="btn btn-primary">Comenzar ahora</button>
+  <button class="btn btn-dark">Ver más</button>
+  <button class="btn btn-outline">Contactar</button>
+  <button class="btn btn-ghost">Cancelar</button>
+  <button class="btn btn-blue">Conectar</button>
+</div>
+<div class="row">
+  <button class="btn btn-sm">Small</button>
+  <button class="btn btn-primary">Default</button>
+  <button class="btn btn-lg">Large</button>
+</div>
+<div class="row">
+  <button class="btn btn-white">Explorar</button>
+  <button class="btn btn-outline-white">Ver demo</button>
+  <button class="btn btn-primary">Empezar gratis</button>
+</div>
+</body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><style>
+@font-face { font-family: "Tilt Neon"; src: url("../fonts/TiltNeon-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0e1a12;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  height: 190px;
+  display: flex;
+  align-items: center;
+}
+/* Bokeh blobs */
+.blob1 {
+  position: absolute;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(18,242,128,0.30) 0%, transparent 70%);
+  top: -80px; right: -20px;
+  pointer-events: none;
+}
+.blob2 {
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15,59,254,0.20) 0%, transparent 70%);
+  bottom: -60px; left: 60px;
+  pointer-events: none;
+}
+/* Hex pattern */
+.hex-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("../assets/Fondo PPT 2.png");
+  background-size: cover;
+  background-position: center right;
+  pointer-events: none;
+}
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 28px 36px;
+}
+.label {
+  font-family: "Poppins", sans-serif;
+  font-size: 10px; color: rgba(18,242,128,0.55);
+  letter-spacing: 0.12em; font-weight: 600;
+  margin-bottom: 18px; text-transform: uppercase;
+}
+.big {
+  font-family: "Tilt Neon", sans-serif;
+  font-size: 34px; color: #12f280;
+  line-height: 1.15;
+  text-shadow: 0 0 32px rgba(18,242,128,0.5);
+}
+.med {
+  font-family: "Tilt Neon", sans-serif;
+  font-size: 20px; color: rgba(255,255,255,0.75);
+  line-height: 1.3; margin-top: 8px;
+}
+.small {
+  font-family: "Tilt Neon", sans-serif;
+  font-size: 14px; color: rgba(18,242,128,0.45);
+  line-height: 1.4; margin-top: 6px; letter-spacing: 0.04em;
+}
+</style></head>
+<body>
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="hex-pattern"></div>
+  <div class="content">
+    <div class="label">Tilt Neon — Subtítulos</div>
+    <div class="big">Tecnología e Innovación</div>
+    <div class="med">Soluciones con Inteligencia Artificial</div>
+    <div class="small">Calma · Control · Confianza</div>
+  </div>
+</body></html>

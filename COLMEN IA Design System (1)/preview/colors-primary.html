@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><style>
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Poppins", sans-serif; background: #fff; padding: 24px; }
+.swatches { display: flex; gap: 12px; flex-wrap: wrap; }
+.swatch { flex: 1; min-width: 100px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.swatch-color { height: 80px; }
+.swatch-info { padding: 10px 12px; background: #fff; border: 1px solid rgba(0,0,0,0.07); border-top: none; border-radius: 0 0 10px 10px; }
+.swatch-name { font-size: 11px; font-weight: 600; color: #151716; letter-spacing: 0.03em; }
+.swatch-hex { font-size: 11px; color: rgba(21,23,22,0.55); margin-top: 2px; font-family: monospace; }
+</style></head>
+<body>
+<div class="swatches">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#12f280;"></div>
+    <div class="swatch-info"><div class="swatch-name">Neon Green</div><div class="swatch-hex">#12f280</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#09562c;"></div>
+    <div class="swatch-info"><div class="swatch-name">Dark Forest Green</div><div class="swatch-hex">#09562c</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#0f3bfe;"></div>
+    <div class="swatch-info"><div class="swatch-name">Electric Blue</div><div class="swatch-hex">#0f3bfe</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#151716;"></div>
+    <div class="swatch-info"><div class="swatch-name">Near Black</div><div class="swatch-hex">#151716</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#fff; border: 1px solid #eee;"></div>
+    <div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#ffffff</div></div>
+  </div>
+</div>
+</body></html>

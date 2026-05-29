@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>COLMEN IA — Slide Template</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="deck-stage.js"></script>
+<style>
+@font-face { font-family: "Anta";     src: url("../fonts/Anta-Regular.ttf");      font-weight: 400; font-style: normal; }
+@font-face { font-family: "TiltNeon"; src: url("../fonts/TiltNeon-Regular.ttf");  font-weight: 400; font-style: normal; }
+@font-face { font-family: "Poppins";  src: url("../fonts/Poppins-Light.ttf");     font-weight: 300; font-style: normal; }
+@font-face { font-family: "Poppins";  src: url("../fonts/Poppins-Regular.ttf");   font-weight: 400; font-style: normal; }
+@font-face { font-family: "Poppins";  src: url("../fonts/Poppins-Medium.ttf");    font-weight: 500; font-style: normal; }
+@font-face { font-family: "Poppins";  src: url("../fonts/Poppins-SemiBold.ttf");  font-weight: 600; font-style: normal; }
+@font-face { font-family: "Poppins";  src: url("../fonts/Poppins-Bold.ttf");      font-weight: 700; font-style: normal; }
+@font-face { font-family: "Poppins";  src: url("../fonts/Poppins-ExtraBold.ttf"); font-weight: 800; font-style: normal; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #111; font-family: "Poppins", sans-serif; }
+deck-stage {
+  --slide-width: 1280px;
+  --slide-height: 720px;
+}
+deck-stage > section { width: 100%; height: 100%; position: relative; overflow: hidden; }
+</style>
+</head>
+<body>
+<deck-stage>
+  <section data-screen-label="01 Portada"></section>
+  <section data-screen-label="02 Propósito"></section>
+  <section data-screen-label="03 El Problema"></section>
+  <section data-screen-label="04 Solución"></section>
+  <section data-screen-label="05 Growth Lab IA"></section>
+  <section data-screen-label="06 Sales Bots"></section>
+  <section data-screen-label="07 Automation Engine"></section>
+  <section data-screen-label="08 Metodología"></section>
+  <section data-screen-label="09 Resultados"></section>
+  <section data-screen-label="10 Por qué COLMEN IA"></section>
+  <section data-screen-label="11 Contacto"></section>
+  <section data-screen-label="12 Cierre"></section>
+</deck-stage>
+
+<script type="text/babel" src="SlideComponents.jsx"></script>
+
+<script type="text/babel">
+const slides = [
+  // 01 Portada
+  { label: "01 Portada", el: <TitleSlide
+      title="Diseñamos el crecimiento de las empresas del futuro"
+      subtitle="COLMEN IA · Portfolio"
+      presenter="Gabriel Rincón Hoyos"
+      role="Founder, COLMEN IA"
+      bg="dark-green"
+    />
+  },
+  // 02 Propósito
+  { label: "02 Propósito", el: <BigQuoteSlide
+      highlight="COLMEN IA: tu partner estratégico en ventas"
+      quote="Diseñamos el crecimiento de las empresas del futuro"
+      bg="dark-green"
+    />
+  },
+  // 03 El Problema
+  { label: "03 El Problema", el: <ContentSlide
+      title="EL PROBLEMA"
+      accentTitle="Hoy, la mayoría de las empresas"
+      light={false}
+      bullets={[
+        { title: "Pierden oportunidades", desc: "No cuentan con sistemas para generar ventas de manera constante." },
+        { title: "Operan con lentitud", desc: "La ausencia de sistemas inteligentes frena el crecimiento." },
+        { title: "Venden menos de lo que podrían", desc: "El problema no es la oferta ni el precio — es la falta de sistemas." },
+      ]}
+    />
+  },
+  // 04 Solución
+  { label: "04 Solución", el: <ContentSlide
+      title="NUESTRA SOLUCIÓN"
+      accentTitle="Identificamos tu punto débil y lo solucionamos"
+      light={false}
+      bullets={[
+        "Capacitación de personal",
+        "Ventas y automatización",
+        "Marketing data-driven",
+        "Datos y productividad",
+      ]}
+    />
+  },
+  // 05 Growth Lab IA
+  { label: "05 Growth Lab IA", el: <TwoColumnSlide
+      title="GROWTH LAB IA"
+      light={true}
+      leftTitle="Entrenamiento estratégico"
+      leftItems={[
+        "Microsoft 365 y Copilot para productividad",
+        "Google Gemini & Google Workspace",
+        "Prompting para Negocio",
+        "Cultura del dato: data-driven decisions",
+      ]}
+      rightTitle="Creación de contenido IA"
+      rightItems={[
+        "Creación de videos y estáticos IA profesionales",
+        "Automatización IA",
+        "Curso Agente de Ventas",
+        "Integración con herramientas existentes",
+      ]}
+    />
+  },
+  // 06 Sales Intelligence Bots
+  { label: "06 Sales Bots", el: <ContentSlide
+      title="SALES INTELLIGENCE BOTS"
+      accentTitle="Asistentes de ventas con IA (texto + voz)"
+      light={true}
+      bullets={[
+        { title: "Atención inmediata", desc: "Respuestas en tiempo real · Disponibilidad 24/7 · Automatiza la atención de leads." },
+        { title: "Experiencia de cliente", desc: "Interacción empática y personalizada · Conversaciones naturales y guiadas." },
+        { title: "Inteligencia comercial", desc: "Calificación automática · Captura datos estratégicos · Insights para decisiones." },
+        { title: "Más ventas", desc: "Optimiza tu embudo · Reduce pérdida de oportunidades · Aumenta conversiones." },
+      ]}
+    />
+  },
+  // 07 Automation Engine
+  { label: "07 Automation Engine", el: <ContentSlide
+      title="AUTOMATION ENGINE"
+      accentTitle="Automatización empresarial a la medida"
+      light={true}
+      bullets={[
+        { title: "Diagnóstico profundo", desc: "Análisis de procesos comerciales e identificación de cuellos de botella." },
+        { title: "Automatización inteligente", desc: "Implementación de automatización con IA · optimización de flujos." },
+        { title: "Eficiencia y crecimiento", desc: "Mayor eficiencia operativa · procesos más ágiles · escalabilidad empresarial." },
+        { title: "Empresa optimizada", desc: "Negocio convertido en sistema escalable · operación orientada a resultados." },
+      ]}
+    />
+  },
+  // 08 Metodología
+  { label: "08 Metodología", el: <MethodologySlide
+      title="METODOLOGÍA"
+      steps={[
+        { title: "Diagnóstico estratégico", desc: "Detectamos cuellos de botella y oportunidades invisibles." },
+        { title: "Arquitectura del ecosistema", desc: "Diseñamos el sistema ideal para tu negocio." },
+        { title: "Implementación tecnológica", desc: "Construimos automatizaciones, asistentes IA y flujos inteligentes." },
+        { title: "Optimización continua", desc: "Mejoramos el sistema según datos reales." },
+      ]}
+    />
+  },
+  // 09 Resultados
+  { label: "09 Resultados", el: <DataSlide
+      title="EL IMPACTO DE UN SISTEMA QUE SÍ FUNCIONA"
+      light={false}
+      metrics={[
+        { value: "+Ventas",  label: "Más ventas",              desc: "Mayor conversión de prospectos" },
+        { value: "3x",       label: "Más eficiencia",          desc: "Operativa general" },
+        { value: "70%",      label: "Menos carga",             desc: "Reducción de tareas manuales" },
+        { value: "24/7",     label: "Disponibilidad",          desc: "Operación continua sin pausas" },
+      ]}
+    />
+  },
+  // 10 Por qué COLMEN IA
+  { label: "10 Por qué COLMEN IA", el: <BigQuoteSlide
+      quote="Sabemos que no buscas un proveedor más, sino un partner que crezca contigo."
+      highlight="¿POR QUÉ COLMEN IA?"
+      source="Gabriel Rincón Hoyos · Founder"
+      bg="dark-green"
+    />
+  },
+  // 11 Contacto
+  { label: "11 Contacto", el: <ContactSlide
+      headline="¡CONTÁCTANOS!"
+      name="Gabriel Rincón Hoyos"
+      phone="+57 (318) 349 1092"
+      email="g.rincon@colmenia.co"
+    />
+  },
+  // 12 Cierre
+  { label: "12 Cierre", el: <ClosingSlide headline="¡GRACIAS!" /> },
+];
+
+// Mount each slide
+document.querySelectorAll("deck-stage > section").forEach((el, i) => {
+  if (slides[i]) ReactDOM.createRoot(el).render(slides[i].el);
+});
+</script>
+</body>
+</html>

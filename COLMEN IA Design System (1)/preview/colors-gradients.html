@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><style>
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Poppins", sans-serif; background: #fff; padding: 20px; }
+.grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.grad { border-radius: 10px; height: 90px; display: flex; align-items: flex-end; padding: 8px; }
+.grad span { font-size: 9px; color: rgba(255,255,255,0.75); font-weight: 600; letter-spacing: 0.04em; }
+.grad.light span { color: rgba(21,23,22,0.4); }
+</style></head>
+<body>
+<div class="grid">
+  <div class="grad" style="background:linear-gradient(135deg,#12f280,#09562c)"><span>Hero Green</span></div>
+  <div class="grad" style="background:linear-gradient(135deg,#0f3bfe,#12f280,#09562c)"><span>Green + Blue</span></div>
+  <div class="grad" style="background:linear-gradient(135deg,#151716,#09562c)"><span>Dark Cover</span></div>
+  <div class="grad light" style="background:radial-gradient(ellipse at bottom right,#12f280 0%,rgba(18,242,128,0.15) 50%,#fff 100%)"><span>Light Green</span></div>
+</div>
+</body></html>

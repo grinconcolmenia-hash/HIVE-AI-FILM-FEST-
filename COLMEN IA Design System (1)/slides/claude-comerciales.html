@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Claude para Equipos Comerciales — COLMEN IA</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="deck-stage.js"></script>
+<style>
+@font-face { font-family:"Anta";     src:url("../fonts/Anta-Regular.ttf");      font-weight:400; }
+@font-face { font-family:"TiltNeon"; src:url("../fonts/TiltNeon-Regular.ttf");  font-weight:400; }
+@font-face { font-family:"Poppins";  src:url("../fonts/Poppins-Light.ttf");     font-weight:300; }
+@font-face { font-family:"Poppins";  src:url("../fonts/Poppins-Regular.ttf");   font-weight:400; }
+@font-face { font-family:"Poppins";  src:url("../fonts/Poppins-Medium.ttf");    font-weight:500; }
+@font-face { font-family:"Poppins";  src:url("../fonts/Poppins-SemiBold.ttf");  font-weight:600; }
+@font-face { font-family:"Poppins";  src:url("../fonts/Poppins-Bold.ttf");      font-weight:700; }
+@font-face { font-family:"Poppins";  src:url("../fonts/Poppins-ExtraBold.ttf"); font-weight:800; }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:#111; }
+deck-stage { --slide-width:1280px; --slide-height:720px; }
+deck-stage > section { width:100%; height:100%; position:relative; overflow:hidden; }
+</style>
+</head>
+<body>
+<deck-stage>
+  <section data-screen-label="01 Portada"></section>
+  <section data-screen-label="02 Impacto IA"></section>
+  <section data-screen-label="03 Transformación Comercial"></section>
+  <section data-screen-label="04 McKinsey Quote"></section>
+  <section data-screen-label="05 Cronograma"></section>
+  <section data-screen-label="06 Instalación"></section>
+  <section data-screen-label="07 Introducción Claude"></section>
+  <section data-screen-label="08 Claude.md"></section>
+  <section data-screen-label="09 Skills.md"></section>
+  <section data-screen-label="10 Conectores"></section>
+  <section data-screen-label="11 Gestión de Agenda"></section>
+  <section data-screen-label="12 Ejercicio 1"></section>
+  <section data-screen-label="13 Correos Comerciales"></section>
+  <section data-screen-label="14 Contacto"></section>
+</deck-stage>
+
+<script type="text/babel" src="SlideComponents.jsx"></script>
+
+<script type="text/babel">
+
+// ── Shared primitives ──────────────────────────────────────
+const G = "#12f280", DG = "#09562c", BL = "#0f3bfe", BK = "#151716", WH = "#fff";
+
+function Logo({ light=false }) {
+  return <div style={{position:"absolute",top:24,left:28,zIndex:10}}>
+    <img src={light?"../assets/logos/logo-icon-black-green.png":"../assets/logos/logo-icon-green.png"} style={{height:28}} alt="" />
+  </div>;
+}
+function Cap({ light=false }) {
+  return <div style={{position:"absolute",bottom:16,[light?"right":"left"]:28,zIndex:10,fontFamily:"Poppins",fontSize:10,fontWeight:600,letterSpacing:"0.14em",color:light?"rgba(21,23,22,0.22)":"rgba(255,255,255,0.18)"}}>COLMEN IA</div>;
+}
+function Hex({ op=0.07 }) {
+  return <div style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,backgroundImage:"url(../assets/Fondo PPT 2.png)",backgroundSize:"cover",opacity:op}} />;
+}
+function BlumsLight() {
+  return <>
+    <div style={{position:"absolute",width:520,height:520,borderRadius:"50%",background:"radial-gradient(circle,rgba(15,59,254,0.16) 0%,transparent 65%)",top:-150,right:-80,pointerEvents:"none",zIndex:0}} />
+    <div style={{position:"absolute",width:440,height:440,borderRadius:"50%",background:"radial-gradient(circle,rgba(18,242,128,0.18) 0%,transparent 65%)",bottom:-100,left:-50,pointerEvents:"none",zIndex:0}} />
+  </>;
+}
+function BlumsDark() {
+  return <>
+    <div style={{position:"absolute",width:580,height:580,borderRadius:"50%",background:"radial-gradient(circle,rgba(18,242,128,0.14) 0%,transparent 65%)",top:-160,right:-100,pointerEvents:"none",zIndex:0}} />
+    <div style={{position:"absolute",width:340,height:340,borderRadius:"50%",background:"radial-gradient(circle,rgba(15,59,254,0.10) 0%,transparent 65%)",bottom:-60,left:80,pointerEvents:"none",zIndex:0}} />
+  </>;
+}
+function Tag({ children }) {
+  return <div style={{display:"inline-block",background:"rgba(18,242,128,0.14)",border:"1.5px solid "+G,borderRadius:6,padding:"4px 14px",fontFamily:"Poppins",fontSize:12,color:G,fontWeight:700,letterSpacing:"0.07em",textTransform:"uppercase",marginBottom:18}}>{children}</div>;
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 1 — PORTADA
+// Dark gradient, big headline left, accent right
+// ══════════════════════════════════════════════════════════
+function Slide01() {
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#09562c 0%,#151716 100%)",position:"relative",overflow:"hidden",display:"flex"}}>
+      <Hex op={0.08} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      {/* Left — content 58% */}
+      <div style={{position:"relative",zIndex:1,width:"58%",display:"flex",flexDirection:"column",justifyContent:"center",padding:"56px 56px 56px 56px"}}>
+        <Tag>COLMEN IA · GROWTH LAB</Tag>
+        <h1 style={{fontFamily:"Anta,sans-serif",fontSize:60,color:WH,lineHeight:1.0,letterSpacing:"0.02em",textTransform:"uppercase",marginBottom:28}}>
+          Claude para<br/>Equipos<br/><span style={{color:G}}>Comerciales</span>
+        </h1>
+        <div style={{borderTop:"1px solid rgba(18,242,128,0.25)",paddingTop:20,marginTop:4}}>
+          <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:18,color:WH}}>Gabriel Rincón Hoyos</div>
+          <div style={{fontSize:13,color:"rgba(255,255,255,0.45)",marginTop:3}}>Founder, COLMEN IA</div>
+        </div>
+      </div>
+      {/* Right accent */}
+      <div style={{position:"absolute",right:0,top:0,width:"42%",height:"100%",background:"linear-gradient(180deg,rgba(18,242,128,0.07) 0%,rgba(9,86,44,0.20) 100%)",borderLeft:"1px solid rgba(18,242,128,0.10)",zIndex:1,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:16}}>
+        <img src="../assets/logos/logo-white.png" alt="COLMEN IA" style={{height:40,opacity:0.30}} />
+        <div style={{fontFamily:"TiltNeon,sans-serif",fontSize:13,color:"rgba(255,255,255,0.20)",letterSpacing:"0.08em",textAlign:"center",padding:"0 32px",lineHeight:1.6}}>IA aplicada a<br/>la productividad<br/>comercial</div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 2 — SECCIÓN OPENER OSCURO
+// ══════════════════════════════════════════════════════════
+function Slide02() {
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#09562c 0%,#151716 100%)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",padding:"0 64px"}}>
+      <Hex op={0.10} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      <div style={{position:"relative",zIndex:1,maxWidth:820}}>
+        <div style={{fontFamily:"Anta,sans-serif",fontSize:200,color:"rgba(18,242,128,0.05)",lineHeight:0.85,letterSpacing:"0.02em",userSelect:"none",marginBottom:-20}}>01</div>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:62,color:G,letterSpacing:"0.03em",lineHeight:1.0,textTransform:"uppercase",marginBottom:20}}>Cómo está impactando<br/>la IA el mundo comercial</h2>
+        <p style={{fontFamily:"Poppins",fontSize:20,color:"rgba(255,255,255,0.50)",lineHeight:1.6}}>El cambio ya está ocurriendo — y los equipos que se adaptan primero ganan.</p>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 3 — STAT + QUOTE (light)
+// ══════════════════════════════════════════════════════════
+function Slide03() {
+  return (
+    <div style={{width:"100%",height:"100%",background:WH,position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <BlumsLight />
+      <Logo light />
+      <Cap light />
+      {/* Header band */}
+      <div style={{position:"relative",zIndex:1,padding:"36px 60px 24px",borderBottom:"1px solid rgba(9,86,44,0.09)"}}>
+        <Tag>Anthropic Economic Index</Tag>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:42,color:BK,letterSpacing:"0.02em",lineHeight:1,textTransform:"uppercase"}}>¿Cómo la IA está transformando<br/>los equipos comerciales?</h2>
+      </div>
+      {/* Content */}
+      <div style={{position:"relative",zIndex:1,flex:1,display:"grid",gridTemplateColumns:"1fr 1fr",gap:0}}>
+        {/* Left: big stat + quote */}
+        <div style={{padding:"36px 48px 36px 60px",display:"flex",flexDirection:"column",justifyContent:"center",borderRight:"1px solid rgba(9,86,44,0.08)"}}>
+          <div style={{fontFamily:"Anta,sans-serif",fontSize:88,color:G,lineHeight:1,textShadow:"0 0 40px rgba(18,242,128,0.30)",marginBottom:12}}>62.8%</div>
+          <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:15,color:DG,letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:16}}>Exposición de Representantes de Ventas</div>
+          <p style={{fontFamily:"Poppins",fontSize:15,color:"rgba(21,23,22,0.60)",lineHeight:1.65,fontStyle:"italic"}}>
+            "Su tarea automatizada líder es <strong style={{color:BK}}>contactar clientes para demostrar productos y solicitar pedidos</strong>"
+          </p>
+        </div>
+        {/* Right: visual blocks */}
+        <div style={{padding:"36px 48px",display:"flex",flexDirection:"column",gap:16,justifyContent:"center"}}>
+          {[
+            {pct:"74%", label:"Tareas de ventas automatizables con IA actual"},
+            {pct:"3x",  label:"Más rápido el ciclo de ventas con asistentes IA"},
+            {pct:"89%", label:"De líderes creen que la IA es clave en ventas 2025"},
+          ].map((s,i) => (
+            <div key={i} style={{display:"flex",gap:20,alignItems:"center",padding:"14px 20px",background:"rgba(18,242,128,0.06)",borderRadius:10,border:"1px solid rgba(18,242,128,0.15)"}}>
+              <div style={{fontFamily:"Anta,sans-serif",fontSize:38,color:G,lineHeight:1,minWidth:80,textAlign:"center"}}>{s.pct}</div>
+              <div style={{fontFamily:"Poppins",fontSize:14,color:"rgba(21,23,22,0.65)",lineHeight:1.5}}>{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 4 — McKINSEY BIG QUOTE (dark)
+// ══════════════════════════════════════════════════════════
+function Slide04() {
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#151716 0%,#09562c 100%)",position:"relative",overflow:"hidden",display:"flex",flexDirection:"column",justifyContent:"center",padding:"56px 72px"}}>
+      <Hex op={0.06} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      <div style={{position:"relative",zIndex:1}}>
+        <Tag>¿Qué conseguimos con esta actualización?</Tag>
+        <div style={{fontFamily:"Georgia,serif",fontSize:120,color:G,opacity:0.18,lineHeight:0.7,marginBottom:12,userSelect:"none"}}>&ldquo;</div>
+        <blockquote style={{fontFamily:"Poppins",fontWeight:300,fontSize:28,color:WH,lineHeight:1.55,maxWidth:900,marginBottom:32}}>
+          Los equipos comerciales basados en datos que combinan experiencias de cliente personalizadas con IA generativa tienen{" "}
+          <span style={{fontFamily:"Anta,sans-serif",fontSize:52,color:G,fontWeight:400,lineHeight:1,verticalAlign:"middle"}}> 1.7×</span>{" "}
+          más probabilidades de <strong style={{fontWeight:700}}>aumentar su cuota de mercado</strong> que quienes no lo hacen.
+        </blockquote>
+        <div style={{display:"flex",alignItems:"center",gap:20}}>
+          <div style={{width:40,height:1,background:"rgba(255,255,255,0.25)"}} />
+          <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:18,color:"rgba(255,255,255,0.55)",letterSpacing:"0.04em"}}>McKinsey & Company</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 5 — CRONOGRAMA DEL TALLER (light)
+// ══════════════════════════════════════════════════════════
+function Slide05() {
+  const items = [
+    {n:"01", t:"Introducción a Claude",                  d:"Qué es, cómo funciona y cómo instalarlo"},
+    {n:"02", t:"Gestión de Agenda",                      d:"Automatiza correos y calendario con IA"},
+    {n:"03", t:"Automatización de Correo Electrónico",   d:"Respuestas, correos en frío y seguimientos"},
+    {n:"04", t:"Dashboards Funcionales y Rápidos",       d:"Análisis de datos y reportes inteligentes"},
+    {n:"05", t:"Presentaciones con Identidad de Marca",  d:"Slides estéticas y profesionales con tu marca"},
+  ];
+  return (
+    <div style={{width:"100%",height:"100%",background:WH,position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <BlumsLight />
+      <Logo light />
+      <Cap light />
+      {/* Header */}
+      <div style={{position:"relative",zIndex:1,padding:"32px 60px 20px",borderBottom:"1px solid rgba(9,86,44,0.09)"}}>
+        <Tag>1 hora de contenido estratégico</Tag>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:46,color:BK,letterSpacing:"0.04em",lineHeight:1,textTransform:"uppercase"}}>CRONOGRAMA DEL TALLER</h2>
+      </div>
+      {/* Items */}
+      <div style={{position:"relative",zIndex:1,flex:1,display:"flex",flexDirection:"column",justifyContent:"center",padding:"12px 60px 20px",gap:8}}>
+        {items.map((item,i) => (
+          <div key={i} style={{display:"flex",gap:20,alignItems:"center",padding:"12px 20px",borderRadius:10,background:i===0?"rgba(18,242,128,0.08)":"transparent",border:`1px solid ${i===0?"rgba(18,242,128,0.20)":"rgba(9,86,44,0.07)"}`,transition:"all 0.2s"}}>
+            <div style={{fontFamily:"Anta,sans-serif",fontSize:24,color:G,minWidth:44,lineHeight:1}}>{item.n}</div>
+            <div style={{width:1,height:32,background:"rgba(18,242,128,0.25)"}} />
+            <div style={{flex:1}}>
+              <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:16,color:BK,lineHeight:1.2}}>{item.t}</div>
+              <div style={{fontFamily:"Poppins",fontSize:13,color:"rgba(21,23,22,0.50)",marginTop:2}}>{item.d}</div>
+            </div>
+            <div style={{width:8,height:8,borderRadius:"50%",background:G,boxShadow:"0 0 8px rgba(18,242,128,0.6)"}} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 6 — INSTALACIÓN (dark)
+// ══════════════════════════════════════════════════════════
+function Slide06() {
+  const items = [
+    {name:"Claude Desktop",     sub:"Aplicación de escritorio — claude.ai/download"},
+    {name:"Cuenta Paga",        sub:"Plan Pro o Team — para acceso a Claude Code"},
+    {name:"Git",                sub:"Control de versiones — git-scm.com"},
+    {name:"Python",             sub:"Lenguaje base — python.org (v3.10+)"},
+  ];
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#151716 0%,#0e1a12 100%)",position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <Hex op={0.05} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      {/* Header */}
+      <div style={{position:"relative",zIndex:1,padding:"36px 60px 24px",borderBottom:"1px solid rgba(18,242,128,0.10)"}}>
+        <Tag>Antes de comenzar</Tag>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:48,color:WH,letterSpacing:"0.03em",lineHeight:1,textTransform:"uppercase"}}>INSTALACIÓN REQUERIDA</h2>
+      </div>
+      {/* Checklist */}
+      <div style={{position:"relative",zIndex:1,flex:1,display:"grid",gridTemplateColumns:"1fr 1fr",gap:0}}>
+        {items.map((item,i) => (
+          <div key={i} style={{padding:"28px 48px",display:"flex",gap:20,alignItems:"flex-start",borderRight:i%2===0?"1px solid rgba(18,242,128,0.08)":"none",borderBottom:i<2?"1px solid rgba(18,242,128,0.08)":"none"}}>
+            <div style={{width:32,height:32,borderRadius:"50%",background:"rgba(18,242,128,0.15)",border:"1.5px solid "+G,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:2}}>
+              <div style={{fontFamily:"Anta,sans-serif",fontSize:14,color:G}}>{i+1}</div>
+            </div>
+            <div>
+              <div style={{fontFamily:"Anta,sans-serif",fontSize:22,color:G,letterSpacing:"0.03em",marginBottom:6}}>{item.name}</div>
+              <div style={{fontFamily:"Poppins",fontSize:14,color:"rgba(255,255,255,0.45)",lineHeight:1.5}}>{item.sub}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 7 — SECCIÓN: INTRODUCCIÓN CLAUDE (dark full)
+// ══════════════════════════════════════════════════════════
+function Slide07() {
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#0f3bfe 0%,#09562c 100%)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",padding:"0 72px"}}>
+      <Hex op={0.08} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      <div style={{position:"relative",zIndex:1,maxWidth:900}}>
+        <div style={{fontFamily:"Anta,sans-serif",fontSize:190,color:"rgba(255,255,255,0.04)",lineHeight:0.85,letterSpacing:"0.02em",userSelect:"none",marginBottom:-10}}>02</div>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:68,color:WH,letterSpacing:"0.03em",lineHeight:1,textTransform:"uppercase",marginBottom:20}}>Introducción<br/><span style={{color:G}}>de Claude</span></h2>
+        <div style={{display:"inline-block",background:"rgba(18,242,128,0.15)",border:"1.5px solid "+G,borderRadius:8,padding:"10px 24px",fontFamily:"TiltNeon,sans-serif",fontSize:22,color:G}}>
+          Construyamos un FRANKENSTEIN 🤖
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 8 — CLAUDE.MD (diagram style, light)
+// ══════════════════════════════════════════════════════════
+function Slide08() {
+  const nodes = [
+    {label:"Memoria",           pos:{top:"18%",left:"10%"}},
+    {label:"Herramientas",      pos:{top:"18%",right:"10%"}},
+    {label:"Comportamiento",    pos:{bottom:"22%",left:"10%"}},
+    {label:"Contexto del Proyecto", pos:{bottom:"22%",right:"10%"}},
+  ];
+  return (
+    <div style={{width:"100%",height:"100%",background:WH,position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <BlumsLight />
+      <Logo light />
+      <Cap light />
+      {/* Header */}
+      <div style={{position:"relative",zIndex:1,padding:"32px 60px 16px",borderBottom:"1px solid rgba(9,86,44,0.09)",display:"flex",justifyContent:"space-between",alignItems:"flex-end"}}>
+        <div>
+          <Tag>Capa de identidad del agente</Tag>
+          <h2 style={{fontFamily:"Anta,sans-serif",fontSize:48,color:BK,letterSpacing:"0.03em",lineHeight:1,textTransform:"uppercase"}}>CLAUDE<span style={{color:G}}>.MD</span></h2>
+        </div>
+        <div style={{fontFamily:"TiltNeon,sans-serif",fontSize:18,color:DG,opacity:0.6,marginBottom:4}}>El Corazón de tu Agente</div>
+      </div>
+      {/* Diagram */}
+      <div style={{position:"relative",zIndex:1,flex:1,display:"flex",alignItems:"center",justifyContent:"center"}}>
+        {/* Center element */}
+        <div style={{position:"relative",zIndex:2,background:"linear-gradient(135deg,#09562c,#12f280)",borderRadius:20,padding:"24px 36px",textAlign:"center",boxShadow:"0 8px 40px rgba(18,242,128,0.30)"}}>
+          <div style={{fontFamily:"Anta,sans-serif",fontSize:28,color:BK,letterSpacing:"0.04em"}}>CLAUDE.md</div>
+          <div style={{fontFamily:"Poppins",fontSize:13,color:"rgba(21,23,22,0.65)",marginTop:4}}>No programas al agente.<br/>Le das un corazón.</div>
+        </div>
+        {/* 4 corner nodes */}
+        {nodes.map((n,i) => (
+          <div key={i} style={{position:"absolute",zIndex:2,...n.pos}}>
+            <div style={{background:WH,border:"1.5px solid rgba(18,242,128,0.35)",borderRadius:12,padding:"12px 20px",fontFamily:"Poppins",fontWeight:700,fontSize:14,color:DG,whiteSpace:"nowrap",boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
+              {n.label}
+            </div>
+          </div>
+        ))}
+        {/* Connecting lines (SVG) */}
+        <svg style={{position:"absolute",inset:0,width:"100%",height:"100%",zIndex:1}} xmlns="http://www.w3.org/2000/svg">
+          <line x1="22%" y1="30%" x2="50%" y2="50%" stroke="rgba(18,242,128,0.25)" strokeWidth="1.5" strokeDasharray="6,4" />
+          <line x1="78%" y1="30%" x2="50%" y2="50%" stroke="rgba(18,242,128,0.25)" strokeWidth="1.5" strokeDasharray="6,4" />
+          <line x1="22%" y1="72%" x2="50%" y2="50%" stroke="rgba(18,242,128,0.25)" strokeWidth="1.5" strokeDasharray="6,4" />
+          <line x1="78%" y1="72%" x2="50%" y2="50%" stroke="rgba(18,242,128,0.25)" strokeWidth="1.5" strokeDasharray="6,4" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 9 — SKILLS.MD (light, 5 skill cards)
+// ══════════════════════════════════════════════════════════
+function Slide09() {
+  const skills = [
+    {icon:"✍", name:"Redactar",   desc:"Correos, propuestas y mensajes comerciales"},
+    {icon:"📊", name:"Analizar",   desc:"Datos, métricas y reportes de ventas"},
+    {icon:"🎨", name:"Diseñar",    desc:"Slides, documentos y materiales visuales"},
+    {icon:"🔍", name:"Investigar", desc:"Prospectos, mercado y competencia"},
+    {icon:"⚡", name:"Ejecutar",   desc:"Automatizaciones y flujos de trabajo"},
+  ];
+  return (
+    <div style={{width:"100%",height:"100%",background:WH,position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <BlumsLight />
+      <Logo light />
+      <Cap light />
+      {/* Header */}
+      <div style={{position:"relative",zIndex:1,padding:"32px 60px 20px",borderBottom:"1px solid rgba(9,86,44,0.09)"}}>
+        <Tag>Las habilidades de tu agente</Tag>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:48,color:BK,letterSpacing:"0.03em",lineHeight:1,textTransform:"uppercase"}}>SKILLS<span style={{color:G}}>.MD</span></h2>
+      </div>
+      {/* 5 skill cards */}
+      <div style={{position:"relative",zIndex:1,flex:1,display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:0}}>
+        {skills.map((s,i) => (
+          <div key={i} style={{padding:"28px 24px",display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",borderRight:i<4?"1px solid rgba(9,86,44,0.08)":"none",justifyContent:"center",gap:12}}>
+            <div style={{width:56,height:56,borderRadius:"50%",background:"rgba(18,242,128,0.10)",border:"1.5px solid rgba(18,242,128,0.25)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:24}}>{s.icon}</div>
+            <div style={{fontFamily:"Anta,sans-serif",fontSize:18,color:DG,letterSpacing:"0.03em"}}>{s.name}</div>
+            <div style={{fontFamily:"Poppins",fontSize:13,color:"rgba(21,23,22,0.55)",lineHeight:1.5}}>{s.desc}</div>
+            <div style={{fontFamily:"Poppins",fontSize:11,color:G,fontWeight:600,letterSpacing:"0.05em"}}>Cada skill amplifica su autonomía</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 10 — CONECTORES (dark, horizontal flow)
+// ══════════════════════════════════════════════════════════
+function Slide10() {
+  const connectors = [
+    {name:"Otro Agente",         desc:"Delega tareas a agentes especializados"},
+    {name:"Servidor Externo",    desc:"Accede a sistemas y APIs en tiempo real"},
+    {name:"Base de Datos",       desc:"Consulta y actualiza tu CRM o repositorio"},
+    {name:"Workflow",            desc:"Dispara automatizaciones en Make o n8n"},
+    {name:"API Lejana",          desc:"Conecta con cualquier servicio externo"},
+  ];
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#151716 0%,#09562c 100%)",position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <Hex op={0.06} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      {/* Header */}
+      <div style={{position:"relative",zIndex:1,padding:"32px 60px 20px",borderBottom:"1px solid rgba(18,242,128,0.10)"}}>
+        <Tag>Las piernas de tu agente</Tag>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:48,color:WH,letterSpacing:"0.03em",lineHeight:1,textTransform:"uppercase"}}>CONECTORES</h2>
+      </div>
+      {/* Center node + connectors */}
+      <div style={{position:"relative",zIndex:1,flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:0}}>
+        {/* Claude center */}
+        <div style={{width:120,height:120,borderRadius:"50%",background:"linear-gradient(135deg,#12f280,#09562c)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,boxShadow:"0 0 48px rgba(18,242,128,0.35)",flexDirection:"column",gap:4,zIndex:2}}>
+          <img src="../assets/logos/logo-icon-black-green.png" style={{height:36}} alt="" />
+          <div style={{fontFamily:"Poppins",fontSize:10,fontWeight:700,color:BK,letterSpacing:"0.06em"}}>CLAUDE</div>
+        </div>
+        {/* Connector cards */}
+        <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"space-around",padding:"20px 48px"}}>
+          {connectors.map((c,i) => {
+            const angles = [-140,-80,0,80,140];
+            const rad = angles[i] * Math.PI / 180;
+            const r = 230;
+            const cx = 50 + (r/14)*Math.cos(rad);
+            const cy = 50 + (r/8)*Math.sin(rad);
+            return (
+              <div key={i} style={{position:"absolute",left:`${cx}%`,top:`${cy}%`,transform:"translate(-50%,-50%)",zIndex:1}}>
+                <div style={{background:"rgba(21,23,22,0.80)",border:"1px solid rgba(18,242,128,0.25)",borderRadius:12,padding:"12px 18px",textAlign:"center",backdropFilter:"blur(8px)",minWidth:140}}>
+                  <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:13,color:G,marginBottom:4}}>{c.name}</div>
+                  <div style={{fontFamily:"Poppins",fontSize:11,color:"rgba(255,255,255,0.45)",lineHeight:1.4}}>{c.desc}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div style={{position:"absolute",bottom:18,left:"50%",transform:"translateX(-50%)",fontFamily:"Poppins",fontSize:13,color:"rgba(255,255,255,0.25)",fontStyle:"italic",letterSpacing:"0.02em",whiteSpace:"nowrap"}}>No le das información. Le das la capacidad de ir a buscarla y ejecutar donde sea necesario.</div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 11 — GESTIÓN DE AGENDA (light, 2 col)
+// ══════════════════════════════════════════════════════════
+function Slide11() {
+  return (
+    <div style={{width:"100%",height:"100%",background:WH,position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <BlumsLight />
+      <Logo light />
+      <Cap light />
+      <div style={{position:"relative",zIndex:1,padding:"32px 60px 20px",borderBottom:"1px solid rgba(9,86,44,0.09)"}}>
+        <Tag>Módulo 2 — Automatización</Tag>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:48,color:BK,letterSpacing:"0.03em",lineHeight:1,textTransform:"uppercase"}}>GESTIÓN DE <span style={{color:G}}>AGENDA</span></h2>
+      </div>
+      <div style={{position:"relative",zIndex:1,flex:1,display:"grid",gridTemplateColumns:"1fr 1fr",gap:0}}>
+        {/* Left: objectives */}
+        <div style={{padding:"28px 48px 28px 60px",borderRight:"1px solid rgba(9,86,44,0.08)",display:"flex",flexDirection:"column",justifyContent:"center",gap:20}}>
+          <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:13,color:G,letterSpacing:"0.10em",textTransform:"uppercase",borderBottom:"1px solid rgba(18,242,128,0.20)",paddingBottom:10,marginBottom:4}}>OBJETIVO</div>
+          {[
+            {t:"Revisión automática de correos",       d:"Lectura y priorización cronometrizada de inbox"},
+            {t:"Gestión de Calendario",                d:"Agenda inteligente con recordatorios y contexto"},
+            {t:"Gestión de prioridades",               d:"Organiza el día según urgencia e impacto comercial"},
+          ].map((item,i) => (
+            <div key={i} style={{display:"flex",gap:14,alignItems:"flex-start"}}>
+              <div style={{width:6,height:6,borderRadius:"50%",background:G,marginTop:8,flexShrink:0,boxShadow:"0 0 8px rgba(18,242,128,0.6)"}} />
+              <div>
+                <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:16,color:BK,marginBottom:2}}>{item.t}</div>
+                <div style={{fontFamily:"Poppins",fontSize:13,color:"rgba(21,23,22,0.55)",lineHeight:1.5}}>{item.d}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* Right: visual block */}
+        <div style={{padding:"28px 48px",display:"flex",flexDirection:"column",justifyContent:"center",gap:16}}>
+          {["Leer correos y clasificar por prioridad","Detectar reuniones y actualizar agenda","Redactar respuestas en mi tono comercial","Recordar seguimientos pendientes","Preparar resumen diario de actividades"].map((t,i) => (
+            <div key={i} style={{display:"flex",gap:12,alignItems:"center",padding:"10px 16px",background:i===0?"rgba(18,242,128,0.08)":"transparent",borderRadius:8,border:`1px solid ${i===0?"rgba(18,242,128,0.20)":"rgba(9,86,44,0.07)"}`}}>
+              <div style={{fontFamily:"Anta,sans-serif",fontSize:14,color:G,minWidth:24}}>→</div>
+              <div style={{fontFamily:"Poppins",fontSize:14,color:"rgba(21,23,22,0.70)"}}>{t}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 12 — EJERCICIO #1 (dark, impacto total)
+// ══════════════════════════════════════════════════════════
+function Slide12() {
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#09562c 0%,#151716 100%)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:24}}>
+      <Hex op={0.09} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      <div style={{position:"relative",zIndex:1,textAlign:"center"}}>
+        <div style={{fontFamily:"Anta,sans-serif",fontSize:22,color:G,letterSpacing:"0.18em",marginBottom:16,textTransform:"uppercase"}}>Manos a la obra</div>
+        <div style={{fontFamily:"Anta,sans-serif",fontSize:100,color:WH,lineHeight:1,letterSpacing:"0.02em",textTransform:"uppercase"}}>EJERCICIO<br/><span style={{color:G}}>#1</span></div>
+        <div style={{fontFamily:"Poppins",fontSize:18,color:"rgba(255,255,255,0.40)",marginTop:24,letterSpacing:"0.04em"}}>Agente de gestión de agenda y correo</div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 13 — CORREOS COMERCIALES (dark, 3 skills)
+// ══════════════════════════════════════════════════════════
+function Slide13() {
+  const skills = [
+    {n:"01", t:"Contesta Correo",          d:"Responde mensajes entrantes en tu tono comercial, manteniendo contexto y relación con el cliente."},
+    {n:"02", t:"Correos en Frío · Método 1",d:"Prospección directa y personalizada. Primera toma de contacto que no suena como IA."},
+    {n:"03", t:"Correos en Frío · Método 2",d:"Secuencia de seguimiento automatizada. Mensajes con variación natural y alto engagement."},
+  ];
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#151716 0%,#0e1a12 100%)",position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}>
+      <Hex op={0.05} />
+      <BlumsDark />
+      <Logo />
+      <Cap />
+      {/* Header */}
+      <div style={{position:"relative",zIndex:1,padding:"32px 60px 20px",borderBottom:"1px solid rgba(18,242,128,0.10)"}}>
+        <Tag>Módulo 3 — Correo Comercial</Tag>
+        <h2 style={{fontFamily:"Anta,sans-serif",fontSize:42,color:WH,letterSpacing:"0.02em",lineHeight:1,textTransform:"uppercase"}}>CORREOS COMERCIALES<br/><span style={{color:G}}>QUE NO SUENAN COMO IA</span></h2>
+      </div>
+      {/* 3 skill cards */}
+      <div style={{position:"relative",zIndex:1,flex:1,display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:0}}>
+        {skills.map((s,i) => (
+          <div key={i} style={{padding:"28px 36px",display:"flex",flexDirection:"column",justifyContent:"space-between",borderRight:i<2?"1px solid rgba(18,242,128,0.08)":"none",background:i===0?"rgba(18,242,128,0.04)":"transparent"}}>
+            <div>
+              <div style={{fontFamily:"Anta,sans-serif",fontSize:52,color:"rgba(18,242,128,0.12)",lineHeight:1,marginBottom:12}}>{s.n}</div>
+              <div style={{fontFamily:"Anta,sans-serif",fontSize:20,color:G,letterSpacing:"0.03em",marginBottom:12,lineHeight:1.2}}>SKILL — {s.t}</div>
+              <div style={{fontFamily:"Poppins",fontSize:15,color:"rgba(255,255,255,0.50)",lineHeight:1.65}}>{s.d}</div>
+            </div>
+            <div style={{display:"flex",alignItems:"center",gap:10,marginTop:20}}>
+              <div style={{width:20,height:1,background:"rgba(18,242,128,0.35)"}} />
+              <div style={{fontFamily:"Poppins",fontSize:11,fontWeight:700,color:"rgba(18,242,128,0.50)",letterSpacing:"0.08em"}}>CLAUDE CODE</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// SLIDE 14 — CONTACTO (gradient + frosted glass)
+// ══════════════════════════════════════════════════════════
+function Slide14() {
+  return (
+    <div style={{width:"100%",height:"100%",background:"linear-gradient(140deg,#0f3bfe 0%,#12f280 55%,#09562c 100%)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
+      <Hex op={0.09} />
+      <div style={{position:"absolute",width:440,height:440,borderRadius:"50%",background:"radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 65%)",top:-80,left:-60,pointerEvents:"none"}} />
+      <div style={{position:"absolute",width:360,height:360,borderRadius:"50%",background:"radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 65%)",bottom:-60,right:-20,pointerEvents:"none"}} />
+      <Logo />
+      <Cap />
+      <div style={{position:"relative",zIndex:1,background:"rgba(255,255,255,0.13)",backdropFilter:"blur(24px)",border:"1.5px solid rgba(255,255,255,0.28)",borderRadius:20,padding:"48px 80px",textAlign:"center",minWidth:520}}>
+        <div style={{fontFamily:"Anta,sans-serif",fontSize:56,color:BK,letterSpacing:"0.04em",textTransform:"uppercase",marginBottom:12,lineHeight:1}}>¡CONTÁCTANOS!</div>
+        <div style={{fontFamily:"Poppins",fontWeight:700,fontSize:24,color:WH,marginBottom:24}}>Gabriel Rincón Hoyos</div>
+        <div style={{display:"flex",gap:36,justifyContent:"center",flexWrap:"wrap"}}>
+          <div style={{fontFamily:"Poppins",fontSize:16,color:"rgba(255,255,255,0.88)",display:"flex",alignItems:"center",gap:10}}>
+            <span>☎</span>+57 (318) 349 1092
+          </div>
+          <div style={{fontFamily:"Poppins",fontSize:16,color:"rgba(255,255,255,0.88)",display:"flex",alignItems:"center",gap:10}}>
+            <span>✉</span>g.rincon@colmenia.co
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Mount ──────────────────────────────────────────────────
+const slideComponents = [
+  Slide01, Slide02, Slide03, Slide04, Slide05, Slide06, Slide07,
+  Slide08, Slide09, Slide10, Slide11, Slide12, Slide13, Slide14,
+];
+
+document.querySelectorAll("deck-stage > section").forEach((el, i) => {
+  if (slideComponents[i]) {
+    const Comp = slideComponents[i];
+    ReactDOM.createRoot(el).render(<Comp />);
+  }
+});
+</script>
+</body>
+</html>

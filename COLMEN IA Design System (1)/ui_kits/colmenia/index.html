@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>COLMEN IA — UI Kit</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+@font-face { font-family: "Anta"; src: url("../../fonts/Anta-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "TiltNeon"; src: url("../../fonts/TiltNeon-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Poppins"; src: url("../../fonts/Poppins-Light.ttf"); font-weight: 300; }
+@font-face { font-family: "Poppins"; src: url("../../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Poppins"; src: url("../../fonts/Poppins-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Poppins"; src: url("../../fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Poppins"; src: url("../../fonts/Poppins-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Poppins"; src: url("../../fonts/Poppins-ExtraBold.ttf"); font-weight: 800; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #12f280;
+  --dark-green: #09562c;
+  --blue: #0f3bfe;
+  --black: #151716;
+  --white: #ffffff;
+  --surface: #f6fef9;
+  --muted: rgba(21,23,22,0.55);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+/* Screen switcher tab bar */
+.screen-tabs {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: rgba(21,23,22,0.96);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; gap: 4px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(18,242,128,0.15);
+}
+.screen-tab {
+  font-family: "Poppins"; font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  padding: 5px 14px; border-radius: 9999px;
+  border: none; background: transparent; cursor: pointer;
+  transition: all 0.15s;
+}
+.screen-tab:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.screen-tab.active { background: var(--green); color: var(--black); font-weight: 600; }
+.tab-label { font-family: "Poppins"; font-size: 10px; color: rgba(255,255,255,0.25); margin-right: 8px; letter-spacing: 0.06em; }
+.screen-content { padding-top: 44px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="Components.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const SCREENS = [
+  { id: "home",     label: "Inicio" },
+  { id: "services", label: "Soluciones" },
+  { id: "about",   label: "Nosotros" },
+  { id: "contact",  label: "Contacto" },
+  { id: "dashboard",label: "Dashboard IA" },
+];
+
+function App() {
+  const [screen, setScreen] = useState("home");
+
+  return (
+    <div>
+      <div className="screen-tabs">
+        <span className="tab-label">PANTALLA</span>
+        {SCREENS.map(s => (
+          <button
+            key={s.id}
+            className={`screen-tab${screen === s.id ? " active" : ""}`}
+            onClick={() => setScreen(s.id)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+      <div className="screen-content">
+        {screen === "home"      && <HomeScreen onNavigate={setScreen} />}
+        {screen === "services"  && <ServicesScreen onNavigate={setScreen} />}
+        {screen === "about"     && <AboutScreen onNavigate={setScreen} />}
+        {screen === "contact"   && <ContactScreen onNavigate={setScreen} />}
+        {screen === "dashboard" && <DashboardScreen onNavigate={setScreen} />}
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+</body>
+</html>
