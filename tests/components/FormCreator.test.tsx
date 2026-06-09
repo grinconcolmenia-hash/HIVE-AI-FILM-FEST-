@@ -29,6 +29,7 @@ describe('FormCreator', () => {
     await userEvent.type(screen.getByLabelText(/ciudad/i), 'Bogotá, CO');
     await userEvent.selectOptions(screen.getByLabelText(/nivel/i), 'beginner');
     await userEvent.click(screen.getByLabelText(/runway/i));
+    await userEvent.click(screen.getByLabelText(/política de tratamiento/i));
     await userEvent.click(screen.getByRole('button', { name: /inscribirme/i }));
 
     expect(fetch).toHaveBeenCalledWith('/api/register', expect.objectContaining({ method: 'POST' }));
@@ -50,6 +51,7 @@ describe('FormCreator', () => {
     await userEvent.type(screen.getByLabelText(/ciudad/i), 'Bogotá, CO');
     await userEvent.selectOptions(screen.getByLabelText(/nivel/i), 'beginner');
     await userEvent.click(screen.getByLabelText(/runway/i));
+    await userEvent.click(screen.getByLabelText(/política de tratamiento/i));
     await userEvent.click(screen.getByRole('button', { name: /inscribirme/i }));
 
     expect(await screen.findByText(/te avisaremos cuando abra el open call/i)).toBeInTheDocument();

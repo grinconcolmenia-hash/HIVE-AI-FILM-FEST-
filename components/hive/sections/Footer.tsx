@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Stamp } from '@/components/hive/Stamp';
 import { SectionLabel } from '@/components/hive/SectionLabel';
 import { copy } from '@/content/copy';
@@ -27,12 +28,25 @@ export function Footer() {
             <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-white/55">
               {copy.footer.socialHandle}
             </span>
+            <Link
+              href="/politica-de-datos"
+              className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-hive-cyan)]"
+            >
+              Política de Datos
+            </Link>
           </div>
         </div>
 
         <div className="mt-16 md:mt-24 flex justify-center">
           <Stamp className="text-[12px] tracking-[0.4em] px-4 py-2">HIVE.AI.FILM.FEST</Stamp>
         </div>
+
+        <p className="mt-10 text-center font-mono text-[9px] md:text-[10px] leading-[1.7] tracking-[0.08em] text-white/30 max-w-3xl mx-auto">
+          Personajes y marcas mencionados son propiedad de sus respectivos titulares
+          (© The Walt Disney Company, Pixar, Warner Bros. / DC Comics, 20th Century Studios).
+          Imágenes de referencia con fines ilustrativos y editoriales; sin afiliación,
+          patrocinio ni respaldo de dichos titulares.
+        </p>
       </div>
     </footer>
   );

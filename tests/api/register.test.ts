@@ -30,6 +30,7 @@ describe('POST /api/register', () => {
       cityCountry: 'Bogotá, CO',
       experienceLevel: 'beginner',
       tools: ['runway'],
+      consent: true,
     });
     const res = await POST(req);
     expect(res.status).toBe(200);
@@ -44,6 +45,7 @@ describe('POST /api/register', () => {
       role: 'audience',
       name: 'Carlos',
       email: 'carlos@example.com',
+      consent: true,
     });
     const res = await POST(req);
     expect(res.status).toBe(200);
@@ -68,6 +70,7 @@ describe('POST /api/register', () => {
       role: 'audience',
       name: 'Carlos',
       email: 'carlos@example.com',
+      consent: true,
     });
     const res = await POST(req);
     expect(res.status).toBe(500);

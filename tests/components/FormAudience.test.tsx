@@ -25,6 +25,7 @@ describe('FormAudience', () => {
     render(<FormAudience />);
     await userEvent.type(screen.getByLabelText(/nombre/i), 'Carlos');
     await userEvent.type(screen.getByLabelText(/email/i), 'carlos@example.com');
+    await userEvent.click(screen.getByLabelText(/política de tratamiento/i));
     await userEvent.click(screen.getByRole('button', { name: /suscribirme/i }));
 
     const body = JSON.parse((fetch as any).mock.calls[0][1].body);
@@ -35,6 +36,7 @@ describe('FormAudience', () => {
     render(<FormAudience />);
     await userEvent.type(screen.getByLabelText(/nombre/i), 'Carlos');
     await userEvent.type(screen.getByLabelText(/email/i), 'carlos@example.com');
+    await userEvent.click(screen.getByLabelText(/política de tratamiento/i));
     await userEvent.click(screen.getByRole('button', { name: /suscribirme/i }));
     expect(await screen.findByText(/te avisaremos cuando tengamos novedades/i)).toBeInTheDocument();
   });
