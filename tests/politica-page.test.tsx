@@ -16,5 +16,6 @@ describe('Política de datos page', () => {
     expect(screen.getByRole('heading', { name: /Responsable del Tratamiento/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Derechos del Titular/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Vigencia/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(10);
   });
 });

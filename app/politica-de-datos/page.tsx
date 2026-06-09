@@ -24,7 +24,7 @@ export default function PoliticaDatosPage() {
           {legal.sections.map(section => (
             <section key={section.num}>
               <h2 className="font-mono text-[13px] uppercase tracking-[0.25em] text-white/85">
-                <span className="text-[var(--color-hive-cyan)] mr-3">{section.num}</span>
+                <span aria-hidden="true" className="text-[var(--color-hive-cyan)] mr-3">{section.num}</span>
                 {section.title}
               </h2>
               <div className="mt-4 space-y-3">
