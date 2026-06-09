@@ -14,9 +14,9 @@ describe('Hero', () => {
     expect(screen.getByText('Cine de autor en la era de la IA.')).toBeInTheDocument();
   });
 
-  it('renders both CTAs as anchors with valid hrefs', () => {
+  it('renders the scroll hint link', () => {
     render(<Hero />);
-    expect(screen.getByRole('link', { name: 'Soy creador' }).getAttribute('href')).toBe('#creator');
-    expect(screen.getByRole('link', { name: 'Sumar a la lista' }).getAttribute('href')).toBe('#audience');
+    const scrollLink = screen.getByRole('link', { name: /scroll/i });
+    expect(scrollLink.getAttribute('href')).toBe('#roles');
   });
 });

@@ -2,6 +2,7 @@
 import { useState, useId } from 'react';
 import { creatorSchema, type CreatorRegistration } from '@/lib/validation';
 import { BrutalButton } from '@/components/hive/BrutalButton';
+import { ConsentCheckbox } from '@/components/hive/forms/ConsentCheckbox';
 import { copy } from '@/content/copy';
 
 const TOOL_OPTIONS = [
@@ -28,6 +29,7 @@ export function FormCreator() {
   const [experienceLevel, setExperienceLevel] = useState<CreatorRegistration['experienceLevel']>('beginner');
   const [tools, setTools] = useState<CreatorRegistration['tools']>([]);
   const [portfolioUrl, setPortfolioUrl] = useState('');
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
@@ -38,7 +40,7 @@ export function FormCreator() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErrors({});
-    const candidate = { role: 'creator' as const, name, email, cityCountry, experienceLevel, tools, portfolioUrl };
+    const candidate = { role: 'creator' as const, name, email, cityCountry, experienceLevel, tools, portfolioUrl, consent };
     const parsed = creatorSchema.safeParse(candidate);
     if (!parsed.success) {
       const fieldErrors: Record<string, string> = {};
@@ -129,6 +131,7 @@ export function FormCreator() {
         {errors.portfolioUrl && <p className={errCls}>{errors.portfolioUrl}</p>}
       </div>
 
+      <ConsentCheckbox checked={consent} onChange={setConsent} error={errors.consent} />
       <BrutalButton type="submit" variant="primary" disabled={status === 'submitting'}>
         {copy.forms.creator.submit}
       </BrutalButton>

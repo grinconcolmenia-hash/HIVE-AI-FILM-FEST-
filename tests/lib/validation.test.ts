@@ -9,6 +9,7 @@ describe('creatorSchema', () => {
     cityCountry: 'Bogotá, Colombia',
     experienceLevel: 'intermediate' as const,
     tools: ['runway', 'midjourney'] as const,
+    consent: true,
   };
 
   it('accepts valid input with required fields', () => {
@@ -48,6 +49,7 @@ describe('audienceSchema', () => {
       role: 'audience',
       name: 'Carlos',
       email: 'carlos@example.com',
+      consent: true,
     });
     expect(result.success).toBe(true);
   });
@@ -58,6 +60,7 @@ describe('audienceSchema', () => {
       name: 'Carlos',
       email: 'carlos@example.com',
       city: 'Medellín',
+      consent: true,
     });
     expect(result.success).toBe(true);
   });
